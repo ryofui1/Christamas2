@@ -94,48 +94,72 @@ canvas {
   margin-right: auto;
 }
 
-#finishDialog {
-    border: 1px solid rgba(255,255,255,0.7);
-    border-radius: 24px;
-    padding: 30px 40px;
-
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
-
-    text-align: center;
-    color: #444;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-#finishDialog::backdrop {
-    background: rgba(0,0,0,0.25);
-    backdrop-filter: blur(3px);
-}
-
+#finishDialog,
 #allClearDialog {
-    border: 1px solid rgba(255,255,255,0.7);
-    border-radius: 24px;
-    padding: 30px 40px;
+  width: min(92vw, 760px);
+  max-width: none;
+  max-height: 88dvh;
+  padding: 28px 32px;
+  box-sizing: border-box;
 
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
 
-    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 
-    text-align: center;
-    color: #444;
-    font-size: 28px;
-    font-weight: bold;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+
+  text-align: center;
+  color: #2c3e50;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: bold;
 }
 
-#allClearDialog::backdrop {
-    background: rgba(0,0,0,0.25);
-    backdrop-filter: blur(3px);
+#finishDialog[open],
+#allClearDialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#finishDialog .finishMessage,
+#allClearDialog .finishMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+}
+
+.clearTargetsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 24px);
+  width: 100%;
+  flex: 1;
+  min-height: 120px;
+  padding: 8px 0;
+}
+
+.clearTargetsRow img {
+  height: clamp(110px, 28dvh, 220px);
+  max-width: 42vw;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(15, 35, 55, 0.16));
+}
+
+#finishDialog #nextProblemBtn,
+#allClearDialog #restartBtn {
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-size: clamp(16px, 2.4vw, 20px);
 }
 
 #nextProblemBtn {
@@ -434,3 +458,80 @@ dialog {
   display: flex;
   justify-content: center;
 }
+#finishDialog,
+#allClearDialog {
+  width: min(94vw, 860px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#finishDialog[open],
+#allClearDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#finishDialog .finishMessage,
+#allClearDialog .finishMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+#finishDialog .finishMessage > div:first-child,
+#allClearDialog .finishMessage > div:first-child {
+  flex-shrink: 0;
+}
+
+.clearTargetsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: center;
+}
+
+.clearTargetsRow img {
+  /* 1行に最低3体並び、2行になっても高さ内に収まりやすいサイズ */
+  height: clamp(64px, 18dvh, 150px);
+  max-width: 28vw;
+  width: auto;
+  flex: 0 1 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.clearTargetsRow.count-1 img {
+  height: clamp(110px, 28dvh, 230px);
+  max-width: 68vw;
+}
+
+.clearTargetsRow.count-2 img {
+  height: clamp(110px, 28dvh, 230px);
+  max-width: 42vw;
+}
+
+.clearTargetsRow.count-3 img {
+  height: clamp(90px, 24dvh, 195px);
+  max-width: 42vw;
+}
+
+#finishDialog #nextProblemBtn,
+#allClearDialog #restartBtn {
+  flex-shrink: 0;
+  padding: 10px 24px;
+}
+

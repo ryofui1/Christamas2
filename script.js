@@ -710,6 +710,41 @@ function getCanvasPosition(event){
     };
 }
 
+const CLEAR_TARGET_IMAGES = new Set([
+    "1-1-1-1",
+    "1-1-2",
+    "1-1",
+    "1-2-3",
+    "1-2",
+    "2-1-3",
+]);
+
+function renderClearTargets(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    let count = 0;
+    for (const target of targets) {
+        const key = target.join("-");
+        if (!CLEAR_TARGET_IMAGES.has(key)) continue;
+
+        const img = document.createElement("img");
+        img.src = `images/${key}.png`;
+        img.alt = key;
+        container.appendChild(img);
+        count++;
+    }
+
+    if (count === 1 || count === 2) {
+        container.classList.add(`count-${count}`);
+    } else if (count >= 3) {
+        container.classList.add(count === 3 ? "count-3" : "count-4");
+    }
+}
+
+
 window.addEventListener("pointerup",(event)=>{
     if (isDragging){
         // console.log("pointup accept")
@@ -746,15 +781,18 @@ window.addEventListener("pointerup",(event)=>{
         if (checkFinishProblem()) {
             const isAllClear = currentProblemIndex + 1 >= problemData.length;
             const dialogId = isAllClear ? "allClearDialog" : "finishDialog";
+            const previewId = isAllClear ? "allClearTargetsPreview" : "finishTargetsPreview";
+
+            renderClearTargets(previewId);
 
             setTimeout(() => {
                 const dialog = document.getElementById(dialogId);
-                // すでに開いていないか、要素が存在するか確認すると安全
                 if (dialog && !dialog.open) {
                     dialog.showModal();
                 }
-            }, 0); // 遅延時間（ミリ秒）。300〜600ms 程度が自然です
+            }, 0);
         }
+
 
     }
 });
