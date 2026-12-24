@@ -4,7 +4,7 @@ const ctx = canvas.getContext('2d');
 const tCanvas = document.getElementById('targetCanvas');
 const tCtx = tCanvas.getContext('2d');
 
-const reset_btn = document.getElementById("reset_btn");
+// const reset_btn = document.getElementById("reset_btn");
 const back_btn = document.getElementById("back_btn");
 
 let sw = window.innerWidth;   // 横幅
@@ -1124,27 +1124,27 @@ initializeGame();
 
 
 
-reset_btn.addEventListener("click",()=>{
-    // if (nowSelectedTeams == -1 || isDragging){return}
-    // console.log("reset!");
-    // for (let i=0;i<snowballs.length;i++){
-    //     if (snowballs[i].team != -1){
-    //         snowballs[i].team = -1;
-    //         snowballs[i].number = -1;
-    //     }
-    // }
-    // nowSelectedTeams=-1;
-    // nowSnowmansTypes=[];
-    // teamedSBsIndexes=[];
-    // console.log(teamedSBsIndexes);
-    // draw();
+// reset_btn.addEventListener("click",()=>{
+//     // if (nowSelectedTeams == -1 || isDragging){return}
+//     // console.log("reset!");
+//     // for (let i=0;i<snowballs.length;i++){
+//     //     if (snowballs[i].team != -1){
+//     //         snowballs[i].team = -1;
+//     //         snowballs[i].number = -1;
+//     //     }
+//     // }
+//     // nowSelectedTeams=-1;
+//     // nowSnowmansTypes=[];
+//     // teamedSBsIndexes=[];
+//     // console.log(teamedSBsIndexes);
+//     // draw();
     
-    if (currentProblemIndex==12){
-        loadProblem(0);
-    } else {
-        nextProblem();
-    }
-})
+//     if (currentProblemIndex==12){
+//         loadProblem(0);
+//     } else {
+//         nextProblem();
+//     }
+// })
 
 back_btn.addEventListener("click",()=>{
     if (nowSelectedTeams == -1 || isDragging){return}
