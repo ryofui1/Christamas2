@@ -1,3 +1,12 @@
+body,
+button,
+dialog,
+input,
+textarea,
+select {
+  font-family: "DotGothic16", "Press Start 2P", monospace;
+}
+
 html, body {
   margin: 0;
   padding: 0;

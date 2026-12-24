@@ -4,7 +4,7 @@ const ctx = canvas.getContext('2d');
 const tCanvas = document.getElementById('targetCanvas');
 const tCtx = tCanvas.getContext('2d');
 
-// const reset_btn = document.getElementById("reset_btn");
+const reset_btn = document.getElementById("reset_btn");
 const back_btn = document.getElementById("back_btn");
 
 let sw = window.innerWidth;   // 横幅
@@ -365,6 +365,24 @@ function targetDraw() {
             sumDrawY += drawY;
             drawnBallCount++;
 
+            // 各雪玉の少し右下に半透明の影を描画（サイズ差が分かりやすいよう半径に比例）
+            const shadowOffsetX = r * 0.33;
+            const shadowOffsetY = r * 0.11;
+            tCtx.save();
+            tCtx.beginPath();
+            tCtx.ellipse(
+                drawX + shadowOffsetX,
+                drawY + shadowOffsetY,
+                r * 1.02,
+                r * 0.96,
+                0,
+                0,
+                Math.PI * 2
+            );
+            tCtx.fillStyle = "rgba(18, 42, 68, 0.22)";
+            tCtx.fill();
+            tCtx.restore();
+
             drawSnowballByPhoto(
                 tCtx,
                 drawX,
@@ -401,13 +419,12 @@ function targetDraw() {
             }
 
             const scale = 0.4 + 0.6 * easeOutBack(progress);
-            const alpha = 0.7 * Math.min(1, progress * 1.4);
             const baseSize = Math.min(maxRadius * 1.4, sAreaH * 0.45);
             const markSize = baseSize * scale;
             const snowmanCenterY = sumDrawY / drawnBallCount;
 
             tCtx.save();
-            tCtx.globalAlpha = 1;
+            tCtx.globalAlpha = 1.0;
             tCtx.drawImage(
                 checkmarkImg,
                 snowmanDrawX - markSize / 2,
@@ -429,6 +446,7 @@ function targetDraw() {
         });
     }
 }
+
 // targetDraw fin ------------------------
 
 
@@ -764,8 +782,8 @@ const problemData = [
         snowballs: [
             [153, 135, 26, 2],
             [92, 103, 16, 0],
-            [153, 90, 20, 1],
             [92, 139, 20, 1],
+            [153, 93, 16, 0],
         ],
         targets: [
             [1, 2],
@@ -885,7 +903,31 @@ const problemData = [
         ],
     },
     {
-        title: "問題9：海の向こうの",
+        title: "問題9：トーテムポール",
+        snowballs: [
+            [163, 30, 20, 1],
+            [162, 70, 20, 1],
+            [161, 110, 20, 1],
+            [161, 150, 20, 1],
+            [160, 190, 20, 1],
+            [160, 230, 20, 1],
+            [197, 79, 16, 0],
+            [214, 111, 20, 1],
+            [196, 142, 16, 0],
+            [127, 121, 16, 0],
+            [109, 151, 20, 1],
+            [125, 183, 16, 0],
+        ],
+        targets: [
+            [1, 2],
+            [1, 2],
+            [1, 2],
+            [1, 2],
+            [1, 1, 1, 1],
+        ],
+    },
+    {
+        title: "問題10：海の向こうの",
         snowballs: [
             [117, 74, 20, 1],
             [81, 76, 16, 0],
@@ -899,7 +941,7 @@ const problemData = [
         ],
     },
     {
-        title: "問題10：結晶2",
+        title: "問題11：結晶2",
         snowballs: [
             [165, 91, 26, 2],
             [166, 49, 16, 0],
@@ -922,7 +964,7 @@ const problemData = [
         ],
     },
     {
-        title: "問題11：オラフ×1",
+        title: "問題12：変な雪だるまたち",
         snowballs: [
             [114, 227, 16, 0],
             [149, 227, 20, 1],
@@ -942,6 +984,36 @@ const problemData = [
             [1, 1, 2],
             [1, 1, 2],
             [1, 1, 2],
+        ],
+    },
+    {
+        title: "最終問題：雪玉ツリー",
+        snowballs: [
+            [420, 58, 16, 0],
+            [420, 90, 16, 0],
+            [420, 122, 16, 0],
+            [420, 154, 16, 0],
+            [420, 186, 16, 0],
+            [420, 218, 16, 0],
+            [393, 72, 16, 0],
+            [447, 73, 16, 0],
+            [389, 108, 20, 1],
+            [461, 113, 26, 2],
+            [452, 154, 16, 0],
+            [459, 203, 26, 2],
+            [481, 167, 16, 0],
+            [503, 195, 20, 1],
+            [388, 203, 20, 1],
+            [368, 156, 32, 3],
+            [352, 201, 16, 0],
+        ],
+        targets: [
+            [1, 1, 1, 1],
+            [1, 1],
+            [2, 1, 3],
+            [1, 2],
+            [1, 1, 2],
+            [1, 2, 3],
         ],
     },
 ];
@@ -1052,21 +1124,27 @@ initializeGame();
 
 
 
-// reset_btn.addEventListener("click",()=>{
-//     if (nowSelectedTeams == -1 || isDragging){return}
-//     console.log("reset!");
-//     for (let i=0;i<snowballs.length;i++){
-//         if (snowballs[i].team != -1){
-//             snowballs[i].team = -1;
-//             snowballs[i].number = -1;
-//         }
-//     }
-//     nowSelectedTeams=-1;
-//     nowSnowmansTypes=[];
-//     teamedSBsIndexes=[];
-//     console.log(teamedSBsIndexes);
-//     draw();
-// })
+reset_btn.addEventListener("click",()=>{
+    // if (nowSelectedTeams == -1 || isDragging){return}
+    // console.log("reset!");
+    // for (let i=0;i<snowballs.length;i++){
+    //     if (snowballs[i].team != -1){
+    //         snowballs[i].team = -1;
+    //         snowballs[i].number = -1;
+    //     }
+    // }
+    // nowSelectedTeams=-1;
+    // nowSnowmansTypes=[];
+    // teamedSBsIndexes=[];
+    // console.log(teamedSBsIndexes);
+    // draw();
+    
+    if (currentProblemIndex==12){
+        loadProblem(0);
+    } else {
+        nextProblem();
+    }
+})
 
 back_btn.addEventListener("click",()=>{
     if (nowSelectedTeams == -1 || isDragging){return}

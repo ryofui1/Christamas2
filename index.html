@@ -7,8 +7,12 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- ブラウザのタブ用アイコン -->
+    <link rel="icon" type="image/png" href="images/Icon.png">
+    <!-- iPhone/iPad でホーム画面に追加したときのアイコン -->
+    <link rel="apple-touch-icon" href="images/Icon.png">
 </head>
 <body>
     <div id="progressVar">
@@ -17,7 +21,7 @@
     <div id="gameContent">
         <div id="stageWrapper">
             <div id="targetArea">
-                <div id="questionTitle">n/12　問題タイトル</div>
+                <div id="questionTitle"></div>
                 <canvas id="targetCanvas" width="200" height="200"></canvas>
             </div>
             <div id="gameArea">
@@ -27,10 +31,10 @@
                         <span class="btnIcon" aria-hidden="true">↶</span>
                         <span class="btnLabel">戻す</span>
                     </button>
-                    <!-- <button type="button" id="reset_btn" class="iceBtn">
+                    <button type="button" id="reset_btn" class="iceBtn">
                         <span class="btnIcon" aria-hidden="true">↻</span>
                         <span class="btnLabel">リセット</span>
-                    </button> -->
+                    </button>
                 </div>
                 <div id="hintBox" class="hintBox is-hidden" role="note" aria-live="polite">
                     <span class="hintIcon" aria-hidden="true">💡</span>
