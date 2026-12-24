@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>letsMakeSnowMan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="progressVar">
+
+    </div>
+    <div id="gameContent">
+        <div id="stageWrapper">
+            <div id="targetArea">
+                <div id="questionTitle">n/12　問題タイトル</div>
+                <canvas id="targetCanvas" width="200" height="200"></canvas>
+            </div>
+            <div id="gameArea">
+                <canvas id="myCanvas" width="200" height="200"></canvas>
+                <div class="btnGroup">
+                    <button type="button" id="back_btn" class="iceBtn">
+                        <span class="btnIcon" aria-hidden="true">↶</span>
+                        <span class="btnLabel">戻す</span>
+                    </button>
+                    <!-- <button type="button" id="reset_btn" class="iceBtn">
+                        <span class="btnIcon" aria-hidden="true">↻</span>
+                        <span class="btnLabel">リセット</span>
+                    </button> -->
+                </div>
+                <div id="hintBox" class="hintBox is-hidden" role="note" aria-live="polite">
+                    <span class="hintIcon" aria-hidden="true">💡</span>
+                    <span id="hintText" class="hintText">ここにヒントが表示されます</span>
+                </div>
+                <!-- <a href="https://www.magnific.com/jp/free-ai-image/cartoon-snow-ground_371209696.htm">背景画像 著作者：magnific</a> -->
+            </div>
+        </div>
+    </div>
+    <dialog id="finishDialog">
+        <div class="finishMessage">
+            <div>完成！⛄</div>
+            <button id="nextProblemBtn" class="iceBtn">次へ →</button>
+        </div>
+    </dialog>
+    <dialog id="allClearDialog">
+        <div class="finishMessage">
+            <div>全問クリア！⛄</div>
+            <button id="restartBtn" class="iceBtn">もう一度 →</button>
+        </div>
+    </dialog>
+    <!-- 画面右上の📕ルール再表示ボタン -->
+    <button
+    type="button"
+    id="openRulesBtn"
+    class="bookBtn"
+    aria-label="遊び方を表示"
+    title="遊び方を見る"
+    >
+    📕
+    </button>
+
+    <!-- 遊び方・説明ダイアログ -->
+    <dialog id="rulesDialog" class="glassDialog" aria-labelledby="rulesTitle">
+    <div class="dialogInner">
+        <h2 id="rulesTitle" class="dialogTitle">遊び方</h2>
+        <div class="dialogBody">
+        <p>雪だるまを作ろう！</p>
+        <ul>
+            <li>接している雪玉を線で結んで雪だるまを作れます</li>
+            <li>使っていない雪玉からスタートし、途中でもう使った雪玉を一個ならまたいで結べます</li>
+            <li>上部に目標となる雪だるまがあります</li>
+            <li>目標と雪玉の大小関係が一致する雪だるまを作りましょう</li>
+            <li>この説明は画面右上のボタンからまた見られます</li>
+        </ul>
+        </div>
+        <div class="dialogActions">
+        <button type="button" id="rulesActionBtn" class="iceBtn">
+            スタート
+        </button>
+        </div>
+    </div>
+    </dialog>
+
+    <!-- <div id="??"></div> -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

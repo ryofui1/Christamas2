@@ -1,0 +1,427 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* 画面全体のドラッグ・スクロール・ピンチを禁止 */
+body {
+  touch-action: none;
+  overscroll-behavior: none;
+  display: flex;
+  flex-direction: column;
+}
+
+#gameContent,
+#stageWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 0; /* flexアイテムのはみ出し防止 */
+}
+
+/* 共通設定 */
+#targetArea,
+#gameArea {
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* スマホ用 */
+#targetArea {
+  background-image: url('images/6693.jpg');
+  flex-shrink: 0;
+}
+
+#gameArea {
+  background-image: url('images/cartoon-snow-ground.jpg');
+  flex: 1; /* targetAreaより下の画面下端まで広げる */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* PC用 */
+@media screen and (min-width: 601px) {
+  #targetArea {
+    background-image: url('images/6693.jpg');
+  }
+
+  #gameArea {
+    background-image: url('images/cartoon-snow-ground-2.jpg');
+  }
+}
+
+#myCanvas {
+  margin-top: 12px;
+  margin-bottom: 20px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.38),
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.2)
+    );
+  border-radius: 30px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,0.8),
+    inset 0 -1px 2px rgba(255,255,255,0.2),
+    0 8px 25px rgba(0,0,0,0.12);
+}
+
+canvas {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#finishDialog {
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 24px;
+    padding: 30px 40px;
+
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+
+    text-align: center;
+    color: #444;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#finishDialog::backdrop {
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(3px);
+}
+
+#allClearDialog {
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 24px;
+    padding: 30px 40px;
+
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+
+    text-align: center;
+    color: #444;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#allClearDialog::backdrop {
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(3px);
+}
+
+#nextProblemBtn {
+    margin-top: 25px;
+    padding: 12px 28px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #79bde0;
+    color: white;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#nextProblemBtn:hover {
+    background: #5ba8d0;
+}
+
+
+/* タイトル：太字・黒・シャープなかっこよさ・下線 */
+#questionTitle {
+  display: inline-block;
+  padding: 6px 14px 8px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: #0b131e;
+  border-bottom: 3px solid #0b131e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 2つのボタンを横並び */
+.btnGroup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 氷 × Liquid Glass ボタン（#myCanvas のガラス感・ハイライトを継承） */
+.iceBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0e2436;
+  cursor: pointer;
+  user-select: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.52),
+      rgba(210, 238, 255, 0.18) 50%,
+      rgba(255, 255, 255, 0.34)
+    );
+  border-radius: 18px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(140, 205, 245, 0.32),
+    0 8px 20px rgba(15, 45, 70, 0.14);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.iceBtn:hover {
+  transform: translateY(-2px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.65),
+      rgba(220, 244, 255, 0.26) 50%,
+      rgba(255, 255, 255, 0.44)
+    );
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(140, 205, 245, 0.4),
+    0 10px 24px rgba(15, 45, 70, 0.18);
+}
+
+.iceBtn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 0 2px 5px rgba(15, 45, 70, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 10px rgba(15, 45, 70, 0.12);
+}
+
+.btnIcon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+
+dialog {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 1s,
+    translate 1s,
+    overlay 1s allow-discrete,
+    display 1s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+
+  &::backdrop {
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+.hintBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: min(90vw, 420px);
+  margin-top: 12px;
+  padding: 8px 16px;
+
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: #0e2436;
+  text-align: left;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.44),
+      rgba(255, 255, 255, 0.12) 50%,
+      rgba(255, 255, 255, 0.24)
+    );
+  border-radius: 20px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.82),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.24),
+    0 8px 22px rgba(0, 0, 0, 0.12);
+
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hintBox.is-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  /* レイアウト上の占有も消したい場合は display: none を使うか、下記のように切り替え */
+}
+
+.hintIcon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hintText {
+  word-break: break-word;
+}
+
+/* 画面右上の📕ボタン */
+.bookBtn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.55),
+      rgba(210, 238, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.36)
+    );
+  border-radius: 14px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.9),
+    0 6px 18px rgba(15, 45, 70, 0.16);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bookBtn:hover {
+  transform: translateY(-2px);
+}
+
+.bookBtn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* ダイアログ本体 */
+.glassDialog {
+  max-width: min(90vw, 420px);
+  width: 100%;
+  padding: 0;
+  color: #0b131e;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 26px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.86),
+      rgba(224, 244, 255, 0.76) 55%,
+      rgba(255, 255, 255, 0.84)
+    );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.95),
+    0 16px 40px rgba(10, 35, 60, 0.24);
+}
+
+.glassDialog::backdrop {
+  background: rgba(10, 28, 46, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.glassDialog:not([open]) {
+  display: none;
+}
+
+.dialogInner {
+  padding: 20px 22px;
+}
+
+.dialogTitle {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid rgba(11, 19, 30, 0.25);
+  padding-bottom: 6px;
+}
+
+.dialogBody {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.dialogBody p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.dialogBody ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.dialogBody li {
+  margin-bottom: 6px;
+}
+
+.dialogActions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
