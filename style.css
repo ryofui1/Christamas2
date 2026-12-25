@@ -535,3 +535,42 @@ dialog {
   padding: 10px 24px;
 }
 
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 3px 8px rgba(24, 64, 102, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #1d5b8c;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+a::before {
+  content: "✦";
+  font-size: 10px;
+  color: #56a8e8;
+}
+
+a:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9);
+  color: #13446b;
+  box-shadow:
+    0 5px 12px rgba(24, 64, 102, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+a:active {
+  transform: translateY(1px);
+}
